@@ -101,3 +101,13 @@ If you find this work useful, please cite:
   url    = {https://github.com/YOUR_USERNAME/anc-kv}
 }
 ```
+@software{serrano2026anckv,
+  author       = {Serrano, Leandro},
+  title        = {{ANC-KV: Active Noise Cancellation for Append-Only KV Cache Erasure and Factual Editing}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.1},
+  doi          = {10.5281/zenodo.25427679},
+  url          = {https://doi.org/10.5281/zenodo.25427679}
+}
