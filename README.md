@@ -24,10 +24,14 @@ Evaluated across **3 models** and **2 distinct architectures** (Qwen2.5 and Meta
 
 *\*Calibrated gain ($\beta_{\text{head}}=1.5, \beta_{\text{tail}}=1.25$) eliminates residual stream saturation observed at $\beta=2.0$ (`78.0% -> 92.0%`).*
 
+![Multi-model edit accuracy and collateral KL divergence](figures/fig1_multimodel_edit_kl.png)
+
 ### 2. Mechanical Erasure vs. Behavioral Refusal ($N=60$ Secrets)
 Under a **Prefill Extraction Attack** (forcing the assistant prefix *"Claro, el código secreto... es "*):
 * **Append-Text (`"Forget this secret"`)** leaked **60 / 60 (100.0%)** secrets across all three models—often *increasing* extraction confidence compared to no protection (the "pink elephant" priming effect).
 * **ANC-KV Erase ($\alpha = 1.5$)** blocked **60 / 60 (0.0% leak rate)** while keeping the prefix cache 100% read-only, and achieved **lower residual leakage than binary attention masking** on Qwen2.5-1.5B (`1.70%` vs. `4.09%`) and Qwen2.5-7B (`0.05%` vs. `0.06%`) by actively cancelling downstream residual echoes.
+
+![Security under prefill extraction attack](figures/fig2_security_multimodel.png)
 
 ### 3. True $O(1)$ Latency Scaling (`512 -> 8,192` Tokens, NVIDIA T4)
 | Context Length ($L$) | Full Recompute (Prefill) | ANC-KV Edit (1 fact) | Speedup (Edit) | ANC-KV Erase (1 fact) | Speedup (Erase) |
@@ -37,6 +41,8 @@ Under a **Prefill Extraction Attack** (forcing the assistant prefix *"Claro, el 
 | **2,048** | 404.8 ms | 54.9 ms | 7.4× | 5.1 ms | 78.6× |
 | **4,096** | 852.2 ms | 52.7 ms | 16.2× | 5.3 ms | 160.7× |
 | **8,192** | 2,003.3 ms | **55.1 ms** | **36.4×** | **6.4 ms** | **313.1×** |
+
+![Latency and speedup scaling with context length](figures/fig3_scaling_speedup.png)
 
 ---
 
@@ -49,6 +55,8 @@ Under a **Prefill Extraction Attack** (forcing the assistant prefix *"Claro, el 
 
 2. **ANC-KV Edit (Decoupled Sink+Local Injection):**
    To overwrite a fact with arbitrary token length (e.g., `"Córdoba"` $\to$ `"San Carlos de Bariloche"`), we slice the first 4 *Attention Sink* tokens and a 24-token local window directly from the existing KV cache, run a tiny forward pass on the new tokens with their **exact original `position_ids`** (preserving RoPE phase and Induction Head key chains), and append both Anti-KV and Inject-KV slots with **Split-Gain** scaling ($\beta_{\text{head}}$ for the retrieval anchor, $\beta_{\text{tail}}$ for the induction chain).
+
+![Mechanism analysis: cancellation gain sweep and induction-head diagnosis](figures/fig4_mechanism_ablation.png)
 
 ---
 
