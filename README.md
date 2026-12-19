@@ -86,9 +86,9 @@ If you find this work useful, please cite:
 ```bibtex
 @misc{anckv2026,
   title  = {ANC-KV: Active Noise Cancellation for Append-Only KV Cache Erasure and Factual Editing},
-  author = {Leandro Serrano},
+  author = {Independent Researcher},
   year   = {2026},
   note   = {Preprint and reproducible codebase},
-  url    = {https://github.com/lenase0077/anc-kv}
+  url    = {https://github.com/YOUR_USERNAME/anc-kv}
 }
 ```
